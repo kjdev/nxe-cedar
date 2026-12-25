@@ -807,6 +807,50 @@ run_eval_detail_tests(test_stats_t *stats)
 
 
 static void
+run_version_tests(test_stats_t *stats)
+{
+    FILE *fp;
+    char line[256], version[32] = "", number_as_string[32];
+
+    /* relative to tests/, where the Makefile runs the binary */
+    fp = fopen("../CHANGELOG.md", "r");
+    if (fp != NULL) {
+        while (fgets(line, sizeof(line), fp) != NULL) {
+            /* headings of unreleased versions do not count */
+            if (strstr(line, "Unreleased") == NULL
+                && sscanf(line, "## [%31[0-9.]]", version) == 1)
+            {
+                break;
+            }
+            version[0] = '\0';
+        }
+        fclose(fp);
+    }
+
+    if (strcmp(version, NXE_CEDAR_VERSION) == 0) {
+        printf("version :: matches_changelog ... ok\n");
+        stats->passed++;
+    } else {
+        printf("version :: matches_changelog ... FAILED\n");
+        stats->failed++;
+    }
+
+    snprintf(number_as_string, sizeof(number_as_string), "%d.%d.%d",
+             nxe_cedar_version / 1000000,
+             nxe_cedar_version / 1000 % 1000,
+             nxe_cedar_version % 1000);
+
+    if (strcmp(number_as_string, NXE_CEDAR_VERSION) == 0) {
+        printf("version :: number_matches_string ... ok\n");
+        stats->passed++;
+    } else {
+        printf("version :: number_matches_string ... FAILED\n");
+        stats->failed++;
+    }
+}
+
+
+static void
 scan_cases_dir(const char *dir_path, test_stats_t *stats)
 {
     DIR *dir;
@@ -854,6 +898,7 @@ main(int argc, char **argv)
     run_injection_duplicate_key_tests(&stats);
     run_make_value_null_guard_tests(&stats);
     run_eval_detail_tests(&stats);
+    run_version_tests(&stats);
 
     if (stats.passed + stats.failed == 0) {
         fprintf(stderr, "no test cases executed\n");
