@@ -25,8 +25,8 @@
  *
  * nxe_cedar_version is major * 1000000 + minor * 1000 + patch.
  */
-#define nxe_cedar_version  3000
-#define NXE_CEDAR_VERSION  "0.3.0"
+#define nxe_cedar_version  4000
+#define NXE_CEDAR_VERSION  "0.4.0"
 
 
 /* --- decision result --- */
