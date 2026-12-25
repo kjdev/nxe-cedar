@@ -16,6 +16,19 @@
 #include <stdint.h>
 
 
+/*
+ * Release version, for compile-time checks by consumers:
+ *
+ *   #if !defined(nxe_cedar_version) || nxe_cedar_version < <required>
+ *   #error "nxe-cedar is too old"
+ *   #endif
+ *
+ * nxe_cedar_version is major * 1000000 + minor * 1000 + patch.
+ */
+#define nxe_cedar_version  3000
+#define NXE_CEDAR_VERSION  "0.3.0"
+
+
 /* --- decision result --- */
 
 typedef enum {
