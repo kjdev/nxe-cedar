@@ -116,6 +116,20 @@ ngx_module_srcs="$nxe_cedar_module_srcs $ngx_addon_dir/src/..."
 ngx_module_libs="$nxe_cedar_module_libs"
 ```
 
+## Version check
+
+`src/nxe_cedar_types.h`, which every public header includes, defines
+`nxe_cedar_version` (`major * 1000000 + minor * 1000 + patch`) and
+`NXE_CEDAR_VERSION` (string form).
+A consumer can reject an older nxe-cedar at compile time, replacing
+`<required>` with the minimum `nxe_cedar_version` it needs:
+
+```c
+#if !defined(nxe_cedar_version) || nxe_cedar_version < <required>
+#error "nxe-cedar is too old"
+#endif
+```
+
 ## Quick start
 
 ```c
